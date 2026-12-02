@@ -1,0 +1,15 @@
+# Go build output: each qXX problem compiles to an extensionless binary
+# named after its directory (e.g. q01/q01). Keep source/input tracked.
+q*/q[0-9]*
+!q*/q[0-9]*.*
+*.exe
+
+# Python (some problems also have a .py solution)
+__pycache__/
+*.pyc
+
+# Go workspace files are machine-local
+go.work
+go.work.sum
+
+.vscode

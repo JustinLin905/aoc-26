@@ -1,43 +1,44 @@
 package main
 
 import (
-    "fmt"
-    "os"
-    "strings"
-    "slices"
-    "strconv"
+	"fmt"
+	"os"
+	"slices"
+	"strconv"
+	"strings"
 )
 
+// Bucket sorting for fun
 func topK(freq [][]int, k int) int {
-    product := 1
+	product := 1
 
-    for i, _ := range slices.Backward(freq) {
-        for _, id := range freq[i] {
-            product *= id
-            k--
+	for i := range slices.Backward(freq) {
+		for _, id := range freq[i] {
+			product *= id
+			k--
 
-            if k == 0 {
-                return product
-            }
-        }
-    }
-    return product
+			if k == 0 {
+				return product
+			}
+		}
+	}
+	return product
 }
 
 func bottomK(freq [][]int, k int) int {
-    product := 1
+	product := 1
 
-    for i, _ := range freq {
-        for _, id := range freq[i] {
-            product *= id
-            k--
+	for i := range freq {
+		for _, id := range freq[i] {
+			product *= id
+			k--
 
-            if k == 0 {
-                return product
-            }
-        }
-    }
-    return product
+			if k == 0 {
+				return product
+			}
+		}
+	}
+	return product
 }
 
 func main() {
@@ -49,19 +50,19 @@ func main() {
 	lines := strings.Split(strings.TrimRight(string(data), "\n"), "\n")
 
 	counter := make(map[string]int)
-    for _, id := range lines {
-        counter[id]++
-    }
+	for _, id := range lines {
+		counter[id]++
+	}
 
-    freq := make([][]int, len(lines)+1)
-    for id, count := range counter {
-        idInt, err := strconv.Atoi(id)
-        if err != nil {
-            panic(err)
-        }
-        freq[count] = append(freq[count], idInt)
-    }
+	freq := make([][]int, len(lines)+1)
+	for id, count := range counter {
+		idInt, err := strconv.Atoi(id)
+		if err != nil {
+			panic(err)
+		}
+		freq[count] = append(freq[count], idInt)
+	}
 
-    fmt.Println(topK(freq, 3))
-    fmt.Println(bottomK(freq, 3))
+	fmt.Println(topK(freq, 3))
+	fmt.Println(bottomK(freq, 3))
 }
