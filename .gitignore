@@ -12,4 +12,11 @@ __pycache__/
 go.work
 go.work.sum
 
+# Java: compiled classes and common build/tool output. Keep source/input tracked.
+*.class
+out/
+target/
+build/
+*.jar
+
 .vscode
